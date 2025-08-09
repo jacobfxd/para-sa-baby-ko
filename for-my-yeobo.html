@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forgive Me Yeobo ❤️</title>
+<style>
+    body {
+        background: linear-gradient(to bottom right, #ffcccc, #ffe6e6);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+    }
+
+    h1 {
+        color: #ff4d6d;
+        font-size: 2em;
+        text-shadow: 2px 2px #ff99aa;
+    }
+
+    .buttons {
+        margin-top: 20px;
+    }
+
+    button {
+        background-color: #ff4d6d;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        margin: 10px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 1em;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #ff1a4d;
+    }
+
+    /* Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.6);
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal-content {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        max-width: 500px;
+        text-align: center;
+        box-shadow: 0px 0px 20px #ff4d6d;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        color: #ff4d6d;
+        font-size: 20px;
+        animation: float 5s infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(-800px) rotate(360deg); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<h1>forgive me Yeobo? ❤️</h1>
+
+<div class="buttons">
+    <button onclick="showLetter()">Yes</button>
+    <button id="noBtn" onclick="removeNo()">No</button>
+</div>
+
+<!-- Modal for Letter -->
+<div class="modal" id="letterModal">
+    <div class="modal-content">
+        <h2>💌 For my baby 💌</h2>
+        <p id="loveLetter">
+            I'm sorry po I fell asleep last night. 
+            I was waiting for you pero diko nakaya
+            sorry po yeobo sana po bati na tayo❤️
+        </p>
+        <button onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<script>
+function showLetter() {
+    document.getElementById("letterModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("letterModal").style.display = "none";
+}
+
+function removeNo() {
+    document.getElementById("noBtn").remove();
+}
+
+// Floating hearts
+for (let i = 0; i < 20; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = Math.random() * window.innerHeight + "px";
+    heart.style.fontSize = Math.random() * 20 + 20 + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
